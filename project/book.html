@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a repair · Campus PC Repair</title>
+  <meta name="description" content="Book a laptop or PC repair at Campus PC Repair. Tell us what is wrong and we reply with a price within one day.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- The only CSS before EPA 3: touch targets of at least 24 × 24 px (WCAG 2.2, 2.5.8) -->
+  <style>nav a, summary { display: inline-block; min-height: 24px; padding-block: 4px; }</style>
+</head>
+<body>
+  <a href="#main">Skip to main content</a>
+
+  <header>
+    <p><a href="index.html">Campus PC Repair</a></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="book.html" aria-current="page">Book a repair</a></li>
+        <li><a href="about.html">About us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Book a repair</h1>
+    <p>Tell us what is wrong with your computer. We reply within one working day with a price and a date to bring it in.</p>
+
+    <!-- M9: one accessible form -->
+    <form action="#" method="post">
+      <!-- visible label, connected with for / id -->
+      <p>
+        <label for="name">Name (required)</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </p>
+
+      <!-- the hint is visible text and is read together with the field -->
+      <p>
+        <label for="email">E-mail (required)</label>
+        <span id="email-hint">We send the price and the date to this address.</span>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint">
+      </p>
+
+      <p>
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel">
+      </p>
+
+      <!-- radio buttons: one name for the group, the legend is the question -->
+      <fieldset>
+        <legend>What kind of computer is it? (required)</legend>
+        <p>
+          <input id="device-laptop" name="device" type="radio" value="laptop" required>
+          <label for="device-laptop">Laptop</label>
+        </p>
+        <p>
+          <input id="device-desktop" name="device" type="radio" value="desktop">
+          <label for="device-desktop">Desktop PC</label>
+        </p>
+      </fieldset>
+
+      <!-- checkboxes: also a group with fieldset and legend -->
+      <fieldset>
+        <legend>What is the problem? (optional)</legend>
+        <p>
+          <input id="problem-slow" name="problem" type="checkbox" value="slow">
+          <label for="problem-slow">It is slow</label>
+        </p>
+        <p>
+          <input id="problem-screen" name="problem" type="checkbox" value="screen">
+          <label for="problem-screen">The screen is broken</label>
+        </p>
+        <p>
+          <input id="problem-battery" name="problem" type="checkbox" value="battery">
+          <label for="problem-battery">The battery does not last</label>
+        </p>
+        <p>
+          <input id="problem-start" name="problem" type="checkbox" value="start">
+          <label for="problem-start">It does not start</label>
+        </p>
+      </fieldset>
+
+      <p>
+        <label for="details">Anything else we should know? (optional)</label>
+        <textarea id="details" name="details" rows="4"></textarea>
+      </p>
+
+      <p>
+        <input id="privacy" name="privacy" type="checkbox" required>
+        <label for="privacy">I agree that the shop stores my name and e-mail address to answer me (required)</label>
+      </p>
+
+      <!-- a real button that says what happens -->
+      <p><button type="submit">Send my repair request</button></p>
+    </form>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Questions before you book</h2>
+      <!-- O3: details / summary: open and close without JavaScript -->
+      <details>
+        <summary>Do you delete my files?</summary>
+        <p>No. We never delete your files. Still, make a backup before you bring your computer in.</p>
+      </details>
+      <details>
+        <summary>What if the repair costs more than you said?</summary>
+        <p>We ask you first. We never start a more expensive repair without your yes.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <address>
+      Campus PC Repair (fictional) ·
+      <a href="mailto:hello@campus-pc-repair.example">hello@campus-pc-repair.example</a>
+    </address>
+  </footer>
+</body>
+</html>
