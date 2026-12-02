@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <!-- HTML baseline (Session 4, Lab G) for my semester project.
-     Campus Chess Club is FICTIONAL. Unstyled on purpose: design follows in EPA 3. -->
+     Campus PC Repair is FICTIONAL. Unstyled on purpose: design follows in EPA 3. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- M1: unique title per page, pattern "Page · Site" -->
-  <title>Home · Campus Chess Club</title>
-  <meta name="description" content="A free chess club for students: weekly club evenings, beginner lessons and friendly tournaments on campus.">
+  <title>Home · Campus PC Repair</title>
+  <meta name="description" content="Fast and fair repairs for student laptops and PCs: screens, batteries, slow computers and lost files. Book a repair online.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <!-- The only CSS before EPA 3: touch targets of at least 24 × 24 px (WCAG 2.2, 2.5.8) -->
   <style>nav a, summary { display: inline-block; min-height: 24px; padding-block: 4px; }</style>
@@ -17,14 +17,14 @@
   <a href="#main">Skip to main content</a>
 
   <header>
-    <p><a href="index.html">Campus Chess Club</a></p>
+    <p><a href="index.html">Campus PC Repair</a></p>
 
     <!-- M3: the same navigation on every page; aria-current on the current page -->
     <nav aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="events.html">Events</a></li>
-        <li><a href="join.html">Join</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="book.html">Book a repair</a></li>
         <li><a href="about.html">About us</a></li>
       </ul>
     </nav>
@@ -32,101 +32,99 @@
 
   <main id="main">
     <!-- M4: exactly one h1, then h2, h3 without gaps -->
-    <h1>Chess for every student, every Wednesday</h1>
-    <p>We are a student-run chess club on campus. Beginners are welcome: we lend you a board and teach you the rules. Membership is free.</p>
-    <p><a href="join.html">Join the club in two minutes</a></p>
+    <h1>Laptop or PC broken? We fix it on campus.</h1>
+    <p>We are a small repair shop run by computer science students. We repair laptops and desktop PCs, and we tell you the price before we start.</p>
+    <p><a href="book.html">Book a repair online</a></p>
 
-    <section aria-labelledby="events-heading">
-      <h2 id="events-heading">Next events</h2>
-      <!-- M6: a list of events; each event is an article because it stands alone -->
+    <section aria-labelledby="dates-heading">
+      <h2 id="dates-heading">Next dates</h2>
+      <!-- M6: a list of dates; each item is an article because it stands alone -->
       <ul>
         <li>
           <article>
-            <h3>Beginners' evening</h3>
+            <h3>Free check-up day</h3>
             <!-- M8: machine-readable date and time -->
-            <p><time datetime="2026-12-09T19:00">Wednesday, 9 December 2026, 19:00</time></p>
-            <p>Learn how the pieces move and play your first game. <a href="events.html">All details of the beginners' evening</a></p>
+            <p><time datetime="2026-12-09T10:00">Wednesday, 9 December 2026, 10:00</time> to <time datetime="2026-12-09T16:00">16:00</time></p>
+            <p>Bring your laptop. We clean the fan and check the battery and the hard drive for free. <a href="services.html">See all our services</a></p>
           </article>
         </li>
         <li>
           <article>
-            <h3>Winter rapid tournament</h3>
+            <h3>Workshop: build your own PC</h3>
             <p><time datetime="2027-01-16T10:00">Saturday, 16 January 2027, 10:00</time></p>
-            <p>Seven rounds with 15 minutes per player. Everyone can play, also if you have never played a tournament.</p>
+            <p>Learn which parts a PC needs and put one together with us. No experience needed.</p>
           </article>
         </li>
       </ul>
     </section>
 
-    <section aria-labelledby="meet-heading">
-      <h2 id="meet-heading">When and where we meet</h2>
-      <!-- O4: name–value pairs -->
-      <dl>
-        <dt>Club evening</dt>
-        <dd>Wednesday, <time datetime="18:00">18:00</time> to <time datetime="21:00">21:00</time></dd>
-        <dt>Place</dt>
-        <dd>Room 0.14 in the Student Union building</dd>
-        <dt>Cost</dt>
-        <dd>Free for all students</dd>
-      </dl>
-    </section>
-
-    <section aria-labelledby="ladder-heading">
-      <h2 id="ladder-heading">Club ladder</h2>
-      <!-- O8: lang on a passage in another language; O5: abbr with the expansion written out once -->
-      <p>Our ratings work like the ones of the International Chess Federation (<span lang="fr">Fédération Internationale des Échecs</span>, <abbr>FIDE</abbr>). You win points when you beat a stronger player.</p>
+    <section aria-labelledby="prices-heading">
+      <h2 id="prices-heading">Prices</h2>
+      <!-- O5: abbr with the expansion written out once -->
+      <p>All prices include labour. If we replace a part, for example a solid-state drive (<abbr>SSD</abbr>), you pay the part as well.</p>
       <!-- O2: data table with caption and th scope -->
       <table>
-        <caption>Top 3 players, November 2026</caption>
+        <caption>Our most common repairs</caption>
         <thead>
           <tr>
-            <th scope="col">Place</th>
-            <th scope="col">Player</th>
-            <th scope="col">Rating</th>
+            <th scope="col">Repair</th>
+            <th scope="col">Time</th>
+            <th scope="col">Price</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">1</th>
-            <td>Lena K.</td>
-            <td>1640</td>
+            <th scope="row">Clean fan and new thermal paste</th>
+            <td>1 day</td>
+            <td>€25</td>
           </tr>
           <tr>
-            <th scope="row">2</th>
-            <td>Arben M.</td>
-            <td>1585</td>
+            <th scope="row">Swap hard drive for an SSD</th>
+            <td>1 day</td>
+            <td>€35 + part</td>
           </tr>
           <tr>
-            <th scope="row">3</th>
-            <td>Jonas W.</td>
-            <td>1530</td>
+            <th scope="row">New laptop screen</th>
+            <td>3 days</td>
+            <td>€40 + part</td>
           </tr>
         </tbody>
       </table>
     </section>
 
+    <section aria-labelledby="hours-heading">
+      <h2 id="hours-heading">Opening hours</h2>
+      <!-- O4: name–value pairs -->
+      <dl>
+        <dt>Monday to Thursday</dt>
+        <dd><time datetime="12:00">12:00</time> to <time datetime="18:00">18:00</time></dd>
+        <dt>Friday</dt>
+        <dd><time datetime="10:00">10:00</time> to <time datetime="14:00">14:00</time></dd>
+      </dl>
+    </section>
+
     <!-- M5: one figure with a caption; below the fold, so loading="lazy" -->
     <figure>
-      <img src="img/board.svg" alt="An empty chessboard with light and dark squares" width="640" height="640" loading="lazy">
-      <figcaption>A chessboard has 64 squares. The bottom-right square is always light.</figcaption>
+      <img src="img/pc-tower.svg" alt="Drawing of a black desktop PC tower with two drive bays and a power button" width="800" height="600" loading="lazy">
+      <figcaption>Desktop PCs are easy to repair: most parts come out with one screwdriver.</figcaption>
     </figure>
 
-    <!-- O5: quote with its source -->
+    <!-- O5: quote with its source; O8: lang on a passage in another language -->
     <blockquote>
-      <p>I came to learn the rules and now I play every Wednesday.</p>
+      <p>My laptop was slow for a year. After the new SSD it starts in ten seconds. <span lang="sq">Faleminderit!</span></p>
     </blockquote>
-    <p>Mira, member since 2025 (fictional quote)</p>
+    <p>Arben, student (fictional quote; "Faleminderit" is Albanian for "thank you")</p>
   </main>
 
   <footer>
     <!-- M7: contact data as text and real links -->
     <address>
-      Campus Chess Club (fictional)<br>
+      Campus PC Repair (fictional)<br>
       Student Union, Room 0.14, Campusweg 1, 80000 Musterstadt<br>
       <a href="tel:+4980001234567">+49 8000 123 45 67</a> ·
-      <a href="mailto:hello@campus-chess.example">hello@campus-chess.example</a>
+      <a href="mailto:hello@campus-pc-repair.example">hello@campus-pc-repair.example</a>
     </address>
-    <p><small>© 2026 Campus Chess Club · project by Endrit Shaqiri for CM-501</small></p>
+    <p><small>© 2026 Campus PC Repair · project by Endrit Shaqiri for CM-501</small></p>
   </footer>
 </body>
 </html>
