@@ -1,0 +1,630 @@
+/* =====================================================================
+   Campus PC Repair · style.css (EPA 3)
+   One stylesheet for all pages. Plain CSS, no framework.
+
+   Order of this file (from general to specific):
+     1. Tokens       – all colours, fonts, sizes and spacings (only here!)
+     2. Base         – default look of plain HTML elements
+     3. Layout       – page frame (header, main, footer) and the home grid
+     4. Components   – button, nav, card, form field, table, quote
+     5. Style guide  – small helpers used only on styleguide.html
+
+   Breakpoints (media queries cannot read custom properties, so they are
+   written as numbers, always in rem so they follow the user's font size):
+     40rem (= 640px)  – enough room for two cards or two columns side by side
+     64rem (= 1024px) – enough room for the full two-column home layout
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. TOKENS
+   Every value the site uses is defined once here as a custom property.
+   Everywhere else we only write var(--name).
+   --------------------------------------------------------------------- */
+:root {
+  /* Tell the browser that we support light and dark (form controls adapt) */
+  color-scheme: light dark;
+
+  /* Colours (light theme). Contrast ratios are listed on styleguide.html */
+  --color-text: #1b1f24;      /* body text: almost black */
+  --color-muted: #4b5563;     /* secondary text: captions, hints */
+  --color-bg: #ffffff;        /* page background */
+  --color-surface: #eef2f7;   /* cards, table header, footer */
+  --color-brand: #0b57a4;     /* links, buttons, focus ring: "trust" blue */
+  --color-brand-hover: #084480; /* darker blue for :hover */
+  --color-on-brand: #ffffff;  /* text on a brand-coloured background */
+  --color-accent: #b04a05;    /* highlights: dates, prices, errors */
+  --color-border: #6b7280;    /* borders of form fields and tables */
+
+  /* Fonts: system fonts load instantly (no download, see EPA 1) and look
+     native on every phone. Mono font for prices and times. */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Type scale. clamp(MIN, PREFERRED, MAX): the size grows with the
+     viewport width (vw) but never goes below MIN or above MAX.
+     The rem part keeps zoom working. */
+  --text-small: 0.875rem;                                  /* 14px: captions */
+  --text-body: 1rem;                                       /* 16px: body    */
+  --text-h3: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);      /* 18–22px       */
+  --text-h2: clamp(1.5rem, 1.25rem + 1vw, 2rem);           /* 24–32px       */
+  --text-h1: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);         /* 32–52px       */
+  --line-height-body: 1.6;
+  --line-height-heading: 1.2;
+  --measure: 65ch; /* max line length: about 65 characters */
+
+  /* Spacing scale: the only values for margin, padding and gap */
+  --space-1: 0.25rem; /*  4px */
+  --space-2: 0.5rem;  /*  8px */
+  --space-3: 1rem;    /* 16px */
+  --space-4: 1.5rem;  /* 24px */
+  --space-5: 2rem;    /* 32px */
+  --space-6: 3rem;    /* 48px */
+
+  /* Other shared values */
+  --radius: 0.5rem;         /* rounded corners */
+  --border-thin: 0.0625rem; /* 1px  */
+  --border-thick: 0.125rem; /* 2px  */
+  --focus-ring: 0.1875rem;  /* 3px  */
+  --target-size: 2.75rem;   /* 44px: minimum height of clickable things */
+  --max-width: 72rem;       /* widest the content gets (1152px) */
+  --card-min: 16rem;        /* narrowest a card may get (256px) */
+  --underline-offset: 0.15em; /* gap between link text and underline */
+}
+
+/* Dark theme: we only swap the colour tokens. Everything else stays,
+   because all rules use the tokens. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #e8edf3;
+    --color-muted: #b6c0cc;
+    --color-bg: #11161c;
+    --color-surface: #1c242e;
+    --color-brand: #7ab8ff;
+    --color-brand-hover: #a6cfff;
+    --color-on-brand: #11161c;
+    --color-accent: #f2a65a;
+    --color-border: #8a96a3;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   2. BASE
+   --------------------------------------------------------------------- */
+
+/* border-box: padding and border are inside the width, so a box with
+   width: 100% never gets wider than its parent */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  /* long words and e-mail addresses break instead of causing scrolling */
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--line-height-heading);
+  margin-block: 0 var(--space-3);
+}
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+h4 { font-size: var(--text-body); margin-block: 0 var(--space-2); }
+
+p,
+ul,
+dl,
+figure,
+blockquote {
+  margin-block: 0 var(--space-3);
+}
+/* browsers indent figures by default; we do not */
+figure {
+  margin-inline: 0;
+}
+
+/* readable line length for running text */
+p,
+li,
+dd {
+  max-width: var(--measure);
+}
+
+/* images never get wider than their container */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-brand);
+  text-underline-offset: var(--underline-offset);
+}
+a:hover {
+  color: var(--color-brand-hover);
+  text-decoration-thickness: var(--border-thick);
+}
+
+/* One focus style for everything: visible ring, only for keyboard users */
+:focus-visible {
+  outline: var(--focus-ring) solid var(--color-brand);
+  outline-offset: var(--border-thick);
+}
+
+time {
+  font-family: var(--font-mono);
+}
+
+/* Skip link: hidden above the page until it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  border-radius: var(--radius);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. LAYOUT
+   --------------------------------------------------------------------- */
+
+/* Page frame with Grid: header, main, footer as three rows.
+   1fr gives main all free space, so the footer sits at the bottom
+   even on short pages. */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  /* one column that may shrink to the screen width: minmax(0, 1fr)
+     stops a wide table from stretching the whole page */
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* .container centres the content and keeps it away from the screen edge.
+   min() picks the smaller value: full width minus side padding on a
+   phone, --max-width on a big screen. */
+.container {
+  width: min(100% - 2 * var(--space-3), var(--max-width));
+  margin-inline: auto;
+}
+
+/* Space above and below the main content on every page */
+main {
+  padding-block: var(--space-5);
+}
+
+/* Home page layout with Grid and named areas.
+   Mobile first: one column, the areas simply stack. */
+.home {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-areas:
+    "hero"
+    "dates"
+    "prices"
+    "hours"
+    "photo"
+    "quote";
+}
+/* Grid items may shrink below their content width (default is "auto",
+   which can push a long word or a table out of the screen). */
+.home > * {
+  min-width: 0;
+}
+.hero   { grid-area: hero; }
+.dates  { grid-area: dates; }
+.prices { grid-area: prices; }
+.hours  { grid-area: hours; }
+.photo  { grid-area: photo; }
+.quote  { grid-area: quote; }
+
+/* Layout change 1 (40rem): opening hours and the picture side by side */
+@media (min-width: 40rem) {
+  .home {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "hero   hero"
+      "dates  dates"
+      "prices prices"
+      "hours  photo"
+      "quote  quote";
+  }
+}
+
+/* Layout change 2 (64rem): prices get the wide column, opening hours
+   move next to them; the quote and the (smaller) picture share a row. */
+@media (min-width: 64rem) {
+  .home {
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-6);
+    grid-template-areas:
+      "hero   hero"
+      "dates  dates"
+      "prices hours"
+      "quote  photo";
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   4. COMPONENTS
+   --------------------------------------------------------------------- */
+
+/* --- 4.1 Site header (Flexbox) ---
+   Mobile: logo above the nav. From 40rem: logo left, nav right. */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-thin) solid var(--color-border);
+}
+.site-header p {
+  margin: 0;
+}
+.logo {
+  font-weight: 700;
+  font-size: var(--text-h3);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* --- 4.2 Navigation (Flexbox) ---
+   The list items sit in a row and wrap to a new line when space runs out. */
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-size);   /* big enough to tap */
+  padding-inline: var(--space-2);
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+}
+/* State: hover */
+.nav a:hover,
+.nav a.is-hover {
+  background-color: var(--color-surface);
+  text-decoration: underline;
+}
+/* State: current page (aria-current is set in the HTML) */
+.nav a[aria-current="page"] {
+  color: var(--color-text);
+  box-shadow: inset 0 calc(-1 * var(--border-thick)) 0 var(--color-accent);
+}
+
+/* --- 4.3 Button ---
+   Used on links (<a class="button">) and on real <button> elements. */
+.button,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-size);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-thick) solid var(--color-brand);
+  border-radius: var(--radius);
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* State: hover (.is-hover only forces the look on the style guide) */
+.button:hover,
+button:hover,
+.button.is-hover {
+  background-color: var(--color-brand-hover);
+  border-color: var(--color-brand-hover);
+  color: var(--color-on-brand);
+}
+/* State: keyboard focus. Ring in the text colour so it shows on the
+   blue button and on the page background. */
+.button:focus-visible,
+button:focus-visible,
+.button.is-focus {
+  outline: var(--focus-ring) solid var(--color-text);
+  outline-offset: var(--border-thick);
+}
+/* State: disabled. Grey, dashed border, no pointer. */
+button:disabled,
+button:disabled:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  border-style: dashed;
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+/* Variant: secondary button (outline only) */
+.button-secondary {
+  background-color: transparent;
+  color: var(--color-brand);
+}
+
+/* --- 4.4 Card ---
+   A box for one item, e.g. one date. */
+.card {
+  height: 100%; /* all cards in a row get the same height */
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  border-left: var(--space-1) solid var(--color-accent);
+}
+.card p:last-child {
+  margin-bottom: 0;
+}
+/* The list of cards: Grid with auto-fit.
+   Each card is at least --card-min (16rem) wide; as many as fit go in one row.
+   min(..., 100%) stops overflow on very narrow screens. */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--card-min), 100%), 1fr));
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.card-list li {
+  max-width: none;
+}
+
+/* --- 4.5 Form field --- */
+label {
+  font-weight: 600;
+}
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  display: block;       /* field on its own line, under the label */
+  width: 100%;
+  min-height: var(--target-size);
+  margin-top: var(--space-1);
+  padding: var(--space-2);
+  border: var(--border-thick) solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="tel"]:hover,
+textarea:hover {
+  border-color: var(--color-text);
+}
+/* State: focus (the global :focus-visible ring also applies) */
+input:focus-visible,
+textarea:focus-visible {
+  border-color: var(--color-brand);
+}
+/* State: invalid, but only after the user typed (:user-invalid).
+   aria-invalid="true" is the same state set from HTML (style guide demo). */
+input:user-invalid,
+textarea:user-invalid,
+[aria-invalid="true"] {
+  border-color: var(--color-accent);
+}
+/* State: disabled */
+input:disabled,
+textarea:disabled {
+  border-style: dashed;
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+/* Radio buttons and checkboxes: bigger and in the brand colour */
+input[type="radio"],
+input[type="checkbox"] {
+  width: var(--space-4);
+  height: var(--space-4);
+  margin-right: var(--space-2);
+  vertical-align: middle;
+  accent-color: var(--color-brand);
+}
+.hint {
+  display: block;
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
+fieldset {
+  margin-block: 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius);
+}
+legend {
+  padding-inline: var(--space-1);
+  font-weight: 600;
+}
+.form {
+  max-width: var(--measure); /* fields not wider than a line of text */
+}
+
+/* --- 4.6 Table --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--space-3);
+}
+caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: var(--space-2);
+}
+th,
+td {
+  padding: var(--space-2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--border-thin) solid var(--color-border);
+}
+thead th {
+  background-color: var(--color-surface);
+}
+/* prices in the last column: right aligned, accent colour */
+td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* --- 4.7 Opening hours (definition list) --- */
+.hours dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: var(--space-2) var(--space-4);
+}
+.hours dt {
+  font-weight: 600;
+}
+.hours dd {
+  margin: 0;
+}
+
+/* --- 4.8 Quote --- */
+.quote blockquote {
+  margin-inline: 0;
+  padding-left: var(--space-4);
+  border-left: var(--space-1) solid var(--color-brand);
+  font-size: var(--text-h3);
+}
+.quote blockquote p {
+  margin: 0;
+}
+
+/* --- 4.9 Small text: captions and sources --- */
+figcaption,
+.source,
+.site-footer small {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
+figcaption {
+  margin-top: var(--space-2);
+}
+.photo img {
+  border-radius: var(--radius);
+}
+
+/* --- 4.10 Footer --- */
+.site-footer {
+  padding-block: var(--space-5);
+  border-top: var(--border-thin) solid var(--color-border);
+}
+.site-footer address {
+  font-style: normal;
+  margin-bottom: var(--space-3);
+}
+
+/* --- 4.11 FAQ (details / summary) --- */
+details {
+  margin-bottom: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+summary {
+  min-height: var(--target-size);
+  padding-block: var(--space-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------------------
+   5. STYLE GUIDE PAGE ONLY
+   --------------------------------------------------------------------- */
+.sg-section {
+  padding-block: var(--space-5);
+  border-bottom: var(--border-thin) solid var(--color-border);
+}
+
+/* Colour swatches: same auto-fit grid idea as the card list */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--card-min), 100%), 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.swatches li {
+  max-width: none;
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.swatch {
+  height: var(--space-6);
+}
+.swatch-info {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-small);
+}
+.swatch-info code {
+  display: block;
+  font-weight: 600;
+}
+
+/* Rows of examples (buttons, nav states) side by side: Flexbox */
+.sg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* Spacing scale: a bar as wide as each space token */
+.space-bar {
+  display: inline-block;
+  height: var(--space-3);
+  background-color: var(--color-brand);
+  vertical-align: middle;
+}
+
+/* Tables on the style guide can be wide: they scroll inside their own box
+   instead of making the whole page scroll (WCAG 1.4.10 allows this for
+   data tables). */
+.table-scroll {
+  overflow-x: auto;
+}
+.sg-table td:last-child {
+  text-align: left;
+  white-space: normal;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  font-weight: 400;
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!-- Style guide of Campus PC Repair (EPA 3, Part A).
+     Every example on this page uses the same css/style.css as the real site. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide · Campus PC Repair</title>
+  <meta name="description" content="The design system of Campus PC Repair: colours, type scale, spacing, components and breakpoints.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header container">
+    <p><a class="logo" href="index.html">Campus PC Repair</a></p>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="book.html">Book a repair</a></li>
+        <li><a href="about.html">About us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Style guide</h1>
+    <p>The design system of Campus PC Repair. All values are CSS custom properties (tokens) in <code>css/style.css</code>. They are defined once in <code>:root</code> and used everywhere with <code>var()</code>. The site follows your system setting for light or dark mode: only the colour tokens change.</p>
+
+    <!-- ============ 1. Colours ============ -->
+    <section class="sg-section" aria-labelledby="colours-heading">
+      <h2 id="colours-heading">Colours</h2>
+      <p>Blue stands for trust and technology. Orange marks what the user needs to notice: dates and prices. Contrast was checked with the WCAG formula (the same as the WebAIM contrast checker). Rule: normal text at least 4.5 : 1, large text and UI parts at least 3 : 1.</p>
+      <ul class="swatches">
+        <li><div class="swatch" style="background-color: var(--color-text)"></div>
+          <div class="swatch-info"><code>--color-text</code>Body text · light #1b1f24 · dark #e8edf3</div></li>
+        <li><div class="swatch" style="background-color: var(--color-bg)"></div>
+          <div class="swatch-info"><code>--color-bg</code>Page background · light #ffffff · dark #11161c</div></li>
+        <li><div class="swatch" style="background-color: var(--color-surface)"></div>
+          <div class="swatch-info"><code>--color-surface</code>Cards, table head · light #eef2f7 · dark #1c242e</div></li>
+        <li><div class="swatch" style="background-color: var(--color-brand)"></div>
+          <div class="swatch-info"><code>--color-brand</code>Links, buttons, focus · light #0b57a4 · dark #7ab8ff</div></li>
+        <li><div class="swatch" style="background-color: var(--color-brand-hover)"></div>
+          <div class="swatch-info"><code>--color-brand-hover</code>Hover of links and buttons · light #084480 · dark #a6cfff</div></li>
+        <li><div class="swatch" style="background-color: var(--color-accent)"></div>
+          <div class="swatch-info"><code>--color-accent</code>Dates, prices, errors · light #b04a05 · dark #f2a65a</div></li>
+        <li><div class="swatch" style="background-color: var(--color-muted)"></div>
+          <div class="swatch-info"><code>--color-muted</code>Captions, hints · light #4b5563 · dark #b6c0cc</div></li>
+        <li><div class="swatch" style="background-color: var(--color-border)"></div>
+          <div class="swatch-info"><code>--color-border</code>Field and table borders · light #6b7280 · dark #8a96a3</div></li>
+      </ul>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Contrast ratios (scrolls sideways on small screens)">
+        <table class="sg-table">
+          <caption>Contrast ratios (light theme / dark theme)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Pair</th>
+              <th scope="col">Light</th>
+              <th scope="col">Dark</th>
+              <th scope="col">Needed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">text on bg</th><td>16.56 : 1</td><td>15.44 : 1</td><td>4.5 : 1 (text)</td></tr>
+            <tr><th scope="row">text on surface</th><td>14.73 : 1</td><td>13.30 : 1</td><td>4.5 : 1 (text)</td></tr>
+            <tr><th scope="row">muted on bg</th><td>7.56 : 1</td><td>9.87 : 1</td><td>4.5 : 1 (text)</td></tr>
+            <tr><th scope="row">muted on surface</th><td>6.72 : 1</td><td>8.50 : 1</td><td>4.5 : 1 (text)</td></tr>
+            <tr><th scope="row">brand on bg (links)</th><td>7.21 : 1</td><td>8.77 : 1</td><td>4.5 : 1 (text)</td></tr>
+            <tr><th scope="row">brand on surface</th><td>6.41 : 1</td><td>7.55 : 1</td><td>4.5 : 1 (text)</td></tr>
+            <tr><th scope="row">on-brand on brand (button)</th><td>7.21 : 1</td><td>8.77 : 1</td><td>4.5 : 1 (text)</td></tr>
+            <tr><th scope="row">on-brand on brand-hover</th><td>9.77 : 1</td><td>11.24 : 1</td><td>4.5 : 1 (text)</td></tr>
+            <tr><th scope="row">accent on bg (prices)</th><td>5.49 : 1</td><td>8.98 : 1</td><td>4.5 : 1 (text)</td></tr>
+            <tr><th scope="row">accent on surface (card line)</th><td>4.88 : 1</td><td>7.74 : 1</td><td>3 : 1 (UI part)</td></tr>
+            <tr><th scope="row">border on bg (form fields)</th><td>4.83 : 1</td><td>6.03 : 1</td><td>3 : 1 (UI part)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 2. Typography ============ -->
+    <section class="sg-section" aria-labelledby="type-heading">
+      <h2 id="type-heading">Typography</h2>
+      <p><strong>Body font:</strong> <code>--font-body</code> = the system font (<code>system-ui</code>: San Francisco, Segoe UI, Roboto). Why: it needs no download, so the page is fast on mobile data, and it looks familiar on every phone.</p>
+      <p><strong>Mono font:</strong> <code>--font-mono</code> for times and prices, so numbers line up: <time datetime="12:00">12:00</time>.</p>
+      <p>Headings use <code>clamp()</code>: they grow with the screen width between a minimum and a maximum. Line height: 1.6 for text, 1.2 for headings. Line length: at most <code>--measure</code> = 65 characters.</p>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type scale (scrolls sideways on small screens)">
+        <table class="sg-table">
+          <caption>Type scale</caption>
+          <thead>
+            <tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>--text-h1</code></th><td>clamp(2rem, 1.5rem + 2.5vw, 3.25rem) · 32–52px</td><td><span style="font-size: var(--text-h1); font-weight: 700; line-height: var(--line-height-heading)">Heading 1</span></td></tr>
+            <tr><th scope="row"><code>--text-h2</code></th><td>clamp(1.5rem, 1.25rem + 1vw, 2rem) · 24–32px</td><td><span style="font-size: var(--text-h2); font-weight: 700">Heading 2</span></td></tr>
+            <tr><th scope="row"><code>--text-h3</code></th><td>clamp(1.125rem, 1rem + 0.5vw, 1.375rem) · 18–22px</td><td><span style="font-size: var(--text-h3); font-weight: 700">Heading 3</span></td></tr>
+            <tr><th scope="row"><code>--text-body</code></th><td>1rem · 16px</td><td>Body text: we fix it on campus.</td></tr>
+            <tr><th scope="row"><code>--text-small</code></th><td>0.875rem · 14px</td><td><span style="font-size: var(--text-small)">Captions and hints</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 3. Spacing ============ -->
+    <section class="sg-section" aria-labelledby="spacing-heading">
+      <h2 id="spacing-heading">Spacing</h2>
+      <p>Only these six values are used for margin, padding and gap. Each step is about 1.5 times the one before, so the differences are easy to see.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Spacing scale (scrolls sideways on small screens)">
+        <table class="sg-table">
+          <caption>Spacing scale</caption>
+          <thead>
+            <tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Size</th><th scope="col">Used for</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>--space-1</code></th><td>0.25rem · 4px</td><td><span class="space-bar" style="width: var(--space-1)"></span></td><td>gap in the nav, card border line</td></tr>
+            <tr><th scope="row"><code>--space-2</code></th><td>0.5rem · 8px</td><td><span class="space-bar" style="width: var(--space-2)"></span></td><td>table cells, field padding</td></tr>
+            <tr><th scope="row"><code>--space-3</code></th><td>1rem · 16px</td><td><span class="space-bar" style="width: var(--space-3)"></span></td><td>paragraph margin, page side margin</td></tr>
+            <tr><th scope="row"><code>--space-4</code></th><td>1.5rem · 24px</td><td><span class="space-bar" style="width: var(--space-4)"></span></td><td>card padding, gap between cards</td></tr>
+            <tr><th scope="row"><code>--space-5</code></th><td>2rem · 32px</td><td><span class="space-bar" style="width: var(--space-5)"></span></td><td>gap between page sections (mobile)</td></tr>
+            <tr><th scope="row"><code>--space-6</code></th><td>3rem · 48px</td><td><span class="space-bar" style="width: var(--space-6)"></span></td><td>gap between page sections (desktop)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 4. Components ============ -->
+    <section class="sg-section" aria-labelledby="components-heading">
+      <h2 id="components-heading">Components</h2>
+      <p>Hover and focus are shown with a demo class (<code>is-hover</code>, <code>is-focus</code>) so you can see them without the mouse. Press Tab to see the real focus ring.</p>
+
+      <h3>Button</h3>
+      <div class="sg-row">
+        <a class="button" href="book.html">Default</a>
+        <a class="button is-hover" href="book.html">Hover</a>
+        <a class="button is-focus" href="book.html">Focus-visible</a>
+        <button type="button" disabled>Disabled</button>
+        <a class="button button-secondary" href="book.html">Secondary</a>
+      </div>
+
+      <h3>Navigation link</h3>
+      <div class="nav sg-row">
+        <ul>
+          <li><a href="index.html">Default</a></li>
+          <li><a class="is-hover" href="index.html">Hover</a></li>
+          <li><a href="styleguide.html" aria-current="page">Current page</a></li>
+        </ul>
+      </div>
+
+      <h3>Card</h3>
+      <ul class="card-list">
+        <li>
+          <article class="card">
+            <h4>Free check-up day</h4>
+            <p><time datetime="2026-12-09T10:00">9 December 2026, 10:00</time></p>
+            <p>A surface box with an orange line on the left. Cards sit in an auto-fit grid: one per row on phones, more on wide screens.</p>
+          </article>
+        </li>
+      </ul>
+
+      <h3>Form field</h3>
+      <div class="form">
+        <p>
+          <label for="sg-default">Default</label>
+          <span class="hint" id="sg-default-hint">Hint text under the label.</span>
+          <input id="sg-default" type="text" aria-describedby="sg-default-hint">
+        </p>
+        <p>
+          <label for="sg-invalid">Invalid</label>
+          <input id="sg-invalid" type="email" value="not-an-email" required aria-invalid="true">
+        </p>
+        <p>
+          <label for="sg-disabled">Disabled</label>
+          <input id="sg-disabled" type="text" value="Cannot be changed" disabled>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 5. Breakpoints ============ -->
+    <section class="sg-section" aria-labelledby="breakpoints-heading">
+      <h2 id="breakpoints-heading">Breakpoints</h2>
+      <p>Mobile first: the base CSS is for small phones (320px). Media queries with <code>min-width</code> add columns when there is room. Breakpoints are in <code>rem</code>, so they also react to zoom and to a bigger default font.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Breakpoints (scrolls sideways on small screens)">
+        <table class="sg-table">
+          <caption>Breakpoints</caption>
+          <thead>
+            <tr><th scope="col">Width</th><th scope="col">What changes</th><th scope="col">Why there</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">0 to 40rem</th><td>One column. Logo above the nav.</td><td>Most of our users are students on a phone.</td></tr>
+            <tr><th scope="row">from 40rem (640px)</th><td>Home grid gets 2 columns: opening hours next to the picture. Logo and nav share one row (Flexbox wrap).</td><td>From here two short blocks fit side by side without lines getting too short.</td></tr>
+            <tr><th scope="row">from 64rem (1024px)</th><td>Columns 2 : 1. Prices next to opening hours, picture next to the quote. Bigger gaps.</td><td>Tablets in landscape and laptops: a single text column would get too wide (more than 75 characters).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Cards do not need a breakpoint: <code>repeat(auto-fit, minmax(min(16rem, 100%), 1fr))</code> puts as many 16rem cards in a row as fit.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <address>
+      Campus PC Repair (fictional) ·
+      <a href="mailto:hello@campus-pc-repair.example">hello@campus-pc-repair.example</a>
+    </address>
+  </footer>
+</body>
+</html>

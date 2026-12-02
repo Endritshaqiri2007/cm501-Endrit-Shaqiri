@@ -6,15 +6,15 @@
   <title>Services · Campus PC Repair</title>
   <meta name="description" content="All repairs and services of Campus PC Repair, with prices.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <!-- The only CSS before EPA 3: touch targets of at least 24 × 24 px (WCAG 2.2, 2.5.8) -->
-  <style>nav a, summary { display: inline-block; min-height: 24px; padding-block: 4px; }</style>
+  <!-- EPA 3: one shared stylesheet with all design tokens (see styleguide.html) -->
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header>
-    <p><a href="index.html">Campus PC Repair</a></p>
-    <nav aria-label="Main">
+  <header class="site-header container">
+    <p><a class="logo" href="index.html">Campus PC Repair</a></p>
+    <nav class="nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="services.html" aria-current="page">Services</a></li>
@@ -24,12 +24,12 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" class="container">
     <h1>Services</h1>
     <p>Stub page: the full list of repairs follows later. Until then, see our most common repairs and prices on the <a href="index.html">home page</a>.</p>
   </main>
 
-  <footer>
+  <footer class="site-footer container">
     <address>
       Campus PC Repair (fictional) ·
       <a href="mailto:hello@campus-pc-repair.example">hello@campus-pc-repair.example</a>
