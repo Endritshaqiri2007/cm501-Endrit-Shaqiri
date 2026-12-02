@@ -36,6 +36,6 @@ Where each feature is used (file · element / line). Line numbers are from this 
 | O7 | `<iframe>` with `title` (map, video), privacy considered | not used |
 | O8 | `lang` on a passage in another language (e.g. `<span lang="de">`) | `index.html` · `<span lang="sq">` (Albanian) line 114 |
 
-**Tests:** validator: 2 December 2026, Nu Html Checker (vnu.jar), 0 errors on all 4 pages · axe: 2 December 2026, axe-core 4.10, 0 violations on all 4 pages · keyboard: skip link is the first Tab stop on every page, all links and form fields reachable, browser focus ring visible · screen reader: TODO (which one, what you checked)
+**Tests:** validator: 2 December 2026, Nu Html Checker (vnu.jar), 0 errors on all 4 pages · axe: 2 December 2026, axe-core 4.10, 0 violations on all 4 pages · keyboard: skip link is the first Tab stop on every page, all links and form fields reachable, browser focus ring visible · screen reader: not tested with a real screen reader yet (TODO: NVDA or VoiceOver). Instead, on 2 December 2026, I checked the Chrome accessibility tree: 1 h1 per page and no skipped levels; landmarks banner, navigation "Main", main, contentinfo; every form field has its label as its name; the e-mail hint is read as the description; both groups are read with their legend; the table has its caption and row/column headers
 
 **AI use:** I used Claude to draft the HTML of the baseline. I read and checked every line myself.
