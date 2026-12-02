@@ -10,7 +10,7 @@ Live site (GitHub Pages): <https://endritshaqiri2007.github.io/cm501-Endrit-Shaq
 | [`epa1-delivery-report/`](epa1-delivery-report/REPORT.md) | EPA 1 · Delivery Report: web performance of eKosova, made with Chrome DevTools | done |
 | [`epa2-campus-cafe/`](epa2-campus-cafe/) | EPA 2 · Repair the Campus Café (`menu.html`, `contact.html`, `TEST-PROTOCOL.md`) ([live](https://endritshaqiri2007.github.io/cm501-Endrit-Shaqiri/epa2-campus-cafe/menu.html)) | in progress |
 | [`labs/`](labs/) | Lab work from the sessions | not started |
-| [`project/`](project/) | My own website, built up from EPA 2 to EPA 6 | not started |
+| [`project/`](project/) | My own website, built up from EPA 2 to EPA 6: Campus Chess Club (fictional). Session 4 HTML baseline done ([live](https://endritshaqiri2007.github.io/cm501-Endrit-Shaqiri/project/)) | in progress |
 
 ## How to view locally
 

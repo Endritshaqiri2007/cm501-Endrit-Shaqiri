@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join · Campus Chess Club</title>
+  <meta name="description" content="Join the Campus Chess Club: free for students, all levels welcome. Sign up with this short form.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- The only CSS before EPA 3: touch targets of at least 24 × 24 px (WCAG 2.2, 2.5.8) -->
+  <style>nav a, summary { display: inline-block; min-height: 24px; padding-block: 4px; }</style>
+</head>
+<body>
+  <a href="#main">Skip to main content</a>
+
+  <header>
+    <p><a href="index.html">Campus Chess Club</a></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="join.html" aria-current="page">Join</a></li>
+        <li><a href="about.html">About us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Join the club</h1>
+    <p>Membership is free for all students. Fill in the form and we will send you a welcome e-mail with everything you need for your first evening.</p>
+
+    <!-- M9: one accessible form -->
+    <form action="#" method="post">
+      <!-- visible label, connected with for / id -->
+      <p>
+        <label for="name">Name (required)</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </p>
+
+      <!-- the hint is visible text and is read together with the field -->
+      <p>
+        <label for="email">E-mail (required)</label>
+        <span id="email-hint">We send the welcome e-mail to this address.</span>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint">
+      </p>
+
+      <p>
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel">
+      </p>
+
+      <!-- radio buttons: one name for the group, the legend is the question -->
+      <fieldset>
+        <legend>How well do you play? (required)</legend>
+        <p>
+          <input id="level-new" name="level" type="radio" value="new" required>
+          <label for="level-new">I am new to chess</label>
+        </p>
+        <p>
+          <input id="level-casual" name="level" type="radio" value="casual">
+          <label for="level-casual">I play for fun</label>
+        </p>
+        <p>
+          <input id="level-tournament" name="level" type="radio" value="tournament">
+          <label for="level-tournament">I play tournaments</label>
+        </p>
+      </fieldset>
+
+      <!-- checkboxes: also a group with fieldset and legend -->
+      <fieldset>
+        <legend>What are you interested in? (optional)</legend>
+        <p>
+          <input id="interest-evenings" name="interest" type="checkbox" value="evenings">
+          <label for="interest-evenings">Wednesday club evenings</label>
+        </p>
+        <p>
+          <input id="interest-lessons" name="interest" type="checkbox" value="lessons">
+          <label for="interest-lessons">Lessons for beginners</label>
+        </p>
+        <p>
+          <input id="interest-tournaments" name="interest" type="checkbox" value="tournaments">
+          <label for="interest-tournaments">Tournaments</label>
+        </p>
+      </fieldset>
+
+      <p>
+        <input id="privacy" name="privacy" type="checkbox" required>
+        <label for="privacy">I agree that the club stores my name and e-mail address to answer me (required)</label>
+      </p>
+
+      <!-- a real button that says what happens -->
+      <p><button type="submit">Send my sign-up</button></p>
+    </form>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Questions before you join</h2>
+      <!-- O3: details / summary: open and close without JavaScript -->
+      <details>
+        <summary>Do I need my own chessboard?</summary>
+        <p>No. The club has twenty boards and clocks. You only bring yourself.</p>
+      </details>
+      <details>
+        <summary>Can I come once before I sign up?</summary>
+        <p>Yes. Come to any Wednesday evening and watch or play a game.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <address>
+      Campus Chess Club (fictional) ·
+      <a href="mailto:hello@campus-chess.example">hello@campus-chess.example</a>
+    </address>
+  </footer>
+</body>
+</html>
